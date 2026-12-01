@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ogec | Portfolio & Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07090f;
+            --bg-card: rgba(18, 22, 34, 0.95);
+            --gold: #ffd43b;
+            --gold-glow: rgba(255, 212, 59, 0.24);
+            --sky: #38bdf8;
+            --emerald: #3ce65a;
+            --warm-red: #ff3b5c;
+            --red-glow: rgba(255, 59, 92, 0.22);
+            --discord: #5865F2;
+            --discord-hover: #4752C4;
+            --tiktok-cyan: #25F4EE;
+            --tiktok-pink: #FE2C55;
+            --border-light: #434c69;
+            --text-main: #f8fafc;
+            --text-muted: #b3bed1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 10%, rgba(255, 59, 92, 0.14), transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(255, 212, 59, 0.1), transparent 45%),
+                var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'VT323', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 59, 92, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 212, 59, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .deco-block {
+            position: fixed;
+            border: 3px solid rgba(255, 59, 92, 0.2);
+            background: rgba(255, 59, 92, 0.03);
+            z-index: 1;
+            pointer-events: none;
+            will-change: transform;
+            animation: spinSlow 24s linear infinite;
+        }
+
+        .deco-1 { width: 32px; height: 32px; top: 18%; left: 2.5%; }
+        .deco-2 { width: 22px; height: 22px; bottom: 18%; right: 3%; border-color: rgba(255, 212, 59, 0.22); animation-direction: reverse; }
+        .deco-3 { width: 18px; height: 18px; top: 68%; left: 4.5%; border-color: rgba(60, 230, 90, 0.22); }
+
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        header.topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            background: rgba(11, 14, 23, 0.95);
+            border-bottom: 3px solid #000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), inset 0 -2px 0 rgba(255, 59, 92, 0.45);
+        }
+
+        .topbar-inner {
+            padding: 12px 5% 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--warm-red);
+            object-fit: cover;
+            background: #1a90ff;
+        }
+
+        .brand-name {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #181c2b;
+            color: var(--text-main);
+            border: 3px solid #000;
+            box-shadow: inset 2px 2px 0 #464e6e, inset -2px -2px 0 #0b0e17;
+            padding: 9px 11px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.12s steps(2), border-color 0.12s, color 0.12s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--warm-red);
+            color: #ff9eb0;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(180deg, #ff4766 0%, #c91838 100%);
+            color: #ffffff;
+            text-shadow: 1px 1px 0 #000;
+            box-shadow: inset 2px 2px 0 #ff9fb0, inset -2px -2px 0 #7a0a1e;
+        }
+
+        .mode-btn {
+            background: #1c1726;
+            color: var(--gold);
+            border: 2px solid rgba(255, 212, 59, 0.55);
+            padding: 7px 10px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.48rem;
+            cursor: pointer;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--warm-red);
+            color: #ffffff;
+        }
+
+        .lantern-row {
+            width: 100%;
+            height: 44px;
+            padding: 0 3%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            pointer-events: none;
+            position: relative;
+        }
+
+        .lantern-row::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 3%;
+            right: 3%;
+            height: 16px;
+            border-bottom: 2px solid rgba(255, 212, 59, 0.28);
+            border-radius: 0 0 45% 45%;
+        }
+
+        .lantern {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
+            will-change: transform;
+            animation: gentleHang 4.2s infinite ease-in-out;
+        }
+
+        .lantern:nth-child(4n+1) { margin-top: 8px; animation-delay: 0s; }
+        .lantern:nth-child(4n+2) { margin-top: 3px; animation-delay: 0.4s; }
+        .lantern:nth-child(4n+3) { margin-top: 2px; animation-delay: 0.8s; }
+        .lantern:nth-child(4n)   { margin-top: 7px; animation-delay: 1.2s; }
+
+        @keyframes gentleHang {
+            0%, 100% { transform: rotate(-3.5deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+
+        .lantern-string {
+            width: 2px;
+            height: 8px;
+            background: rgba(255, 212, 59, 0.4);
+        }
+
+        .lantern-cap {
+            width: 10px;
+            height: 3px;
+            background: #1e2433;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .lantern-glass {
+            width: 11px;
+            height: 14px;
+            border-radius: 4px 4px 7px 7px;
+            border: 1px solid rgba(0, 0, 0, 0.6);
+        }
+
+        .lantern:nth-child(3n+1) .lantern-glass {
+            background: var(--warm-red);
+            box-shadow: 0 0 10px var(--warm-red);
+        }
+        .lantern:nth-child(3n+2) .lantern-glass {
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+        }
+        .lantern:nth-child(3n) .lantern-glass {
+            background: var(--emerald);
+            box-shadow: 0 0 9px var(--emerald);
+        }
+
+        .lantern-row.mode-breath .lantern-glass {
+            animation: modeBreath 2.6s infinite alternate ease-in-out;
+        }
+        @keyframes modeBreath {
+            0% { opacity: 0.45; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.06); }
+        }
+
+        .lantern-row.mode-wave .lantern-glass {
+            animation: modeWave 1.2s infinite alternate steps(2);
+        }
+        .lantern-row.mode-wave .lantern:nth-child(odd) .lantern-glass { animation-delay: 0s; }
+        .lantern-row.mode-wave .lantern:nth-child(even) .lantern-glass { animation-delay: 0.6s; }
+        @keyframes modeWave {
+            0% { opacity: 0.35; filter: brightness(0.75); }
+            100% { opacity: 1; filter: brightness(1.25); }
+        }
+
+        .lantern-row.mode-warm .lantern-glass {
+            background: #ff6b4a !important;
+            box-shadow: 0 0 13px #ff9248 !important;
+            animation: modeWarm 2s infinite alternate ease-in-out;
+        }
+        @keyframes modeWarm {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 24px 5% 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: slideUp 0.2s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pixel-corners {
+            position: relative;
+        }
+
+        .pixel-corners::before,
+        .pixel-corners::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border: 3px solid var(--warm-red);
+            pointer-events: none;
+        }
+
+        .pixel-corners::before {
+            top: -4px;
+            left: -4px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .pixel-corners::after {
+            bottom: -4px;
+            right: -4px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .mc-prefix {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.68rem;
+            color: #ff8ea1;
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .role-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            padding: 8px 14px;
+            font-size: 1.2rem;
+            border: 2px solid;
+            background: rgba(16, 20, 31, 0.94);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge.dmc { color: var(--sky); border-color: var(--sky); }
+        .badge.duck { color: var(--gold); border-color: var(--gold); }
+        .badge.warm { color: #ff8ea1; border-color: var(--warm-red); background: rgba(255, 59, 92, 0.12); }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            background: currentColor;
+            animation: blink 1.4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+
+        .hero-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+            line-height: 1.3;
+            color: var(--gold);
+            text-shadow: 4px 4px 0 #000, 0 0 22px var(--gold-glow);
+            margin-bottom: 14px;
+        }
+
+        .hero-typing {
+            font-size: 1.65rem;
+            color: #ff9eb0;
+            min-height: 1.6em;
+            margin-bottom: 16px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 11px;
+            background: var(--warm-red);
+            animation: blink 0.8s infinite;
+        }
+
+        .hero-desc {
+            font-size: 1.45rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            max-width: 640px;
+            margin-bottom: 20px;
+        }
+
+        .email-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            background: #121624;
+            border: 2px solid rgba(255, 59, 92, 0.55);
+            padding: 10px 14px;
+            margin-bottom: 22px;
+            max-width: 100%;
+        }
+
+        .email-bar span {
+            white-space: nowrap;
+            font-size: clamp(0.95rem, 2.6vw, 1.32rem);
+        }
+
+        .btn-copy-small {
+            background: var(--warm-red);
+            color: #ffffff;
+            border: 2px solid #000;
+            padding: 6px 10px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.52rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-discord {
+            background: var(--discord);
+            color: #ffffff;
+            border: 3px solid #000;
+            box-shadow: inset 3px 3px 0 #7983F5, inset -3px -3px 0 #3c45a5, 0 8px 20px rgba(88, 101, 242, 0.35);
+            padding: 14px 20px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.65rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.12s steps(2), background 0.12s;
+            text-decoration: none;
+        }
+
+        .btn-discord:hover {
+            background: var(--discord-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-tiktok {
+            background: #000000;
+            color: #ffffff;
+            border: 3px solid #222;
+            box-shadow: -3px -3px 0 var(--tiktok-cyan), 3px 3px 0 var(--tiktok-pink), 0 8px 20px rgba(254, 44, 85, 0.25);
+            padding: 14px 20px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.65rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.12s steps(2);
+            text-decoration: none;
+        }
+
+        .btn-tiktok:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-avatar-card {
+            background: var(--bg-card);
+            border: 4px solid #000;
+            box-shadow: inset 4px 4px 0 var(--border-light), inset -4px -4px 0 #070a0f, 0 22px 45px rgba(0, 0, 0, 0.8);
+            padding: 24px;
+            text-align: center;
+            will-change: transform;
+        }
+
+        .avatar-frame {
+            width: 215px;
+            height: 215px;
+            margin: 0 auto 16px;
+            border: 4px solid var(--warm-red);
+            overflow: hidden;
+            background: #1a90ff;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-caption {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.78rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .avatar-sub {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+
+        .community-banner {
+            background: var(--bg-card);
+            border: 4px solid #000;
+            box-shadow: inset 4px 4px 0 var(--border-light), 0 20px 45px rgba(0, 0, 0, 0.8);
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .mc-header-line {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.66rem;
+            color: #ff8ea1;
+            margin-bottom: 10px;
+        }
+
+        .section-tag {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.65rem;
+            padding: 7px 12px;
+            display: inline-block;
+            margin-bottom: 14px;
+            border: 2px solid;
+        }
+
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(1.2rem, 2.5vw, 1.85rem);
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        .section-text {
+            font-size: 1.48rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 22px;
+        }
+
+        .stats-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .stat-box {
+            background: #121726;
+            border: 3px solid #000;
+            box-shadow: inset 2px 2px 0 #414c6e;
+            padding: 18px 20px;
+            min-width: 0;
+        }
+
+        .stat-label {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            font-family: 'VT323', monospace;
+            font-size: 1.85rem;
+            letter-spacing: 0.6px;
+            color: var(--gold);
+            margin-top: 4px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .delivery-selector-box {
+            background: #121624;
+            border: 2px solid var(--warm-red);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 1.25rem;
+        }
+
+        .delivery-selector-box select {
+            background: #06080b;
+            color: var(--gold);
+            border: 2px solid var(--border-light);
+            padding: 6px 10px;
+            font-family: 'VT323', monospace;
+            font-size: 1.25rem;
+            outline: none;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 4px solid #000;
+            box-shadow: inset 3px 3px 0 var(--border-light), inset -3px -3px 0 #070a0f;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s steps(2), border-color 0.15s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--warm-red);
+        }
+
+        .product-card.featured {
+            border-color: var(--warm-red);
+            box-shadow: inset 3px 3px 0 rgba(255, 59, 92, 0.35), 0 12px 28px rgba(255, 59, 92, 0.14);
+        }
+
+        .product-category {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.58rem;
+            color: #ff8ea1;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .product-desc {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+            margin-bottom: 14px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 18px;
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .feature-list li {
+            margin-bottom: 6px;
+        }
+
+        .feature-list li::before {
+            content: "+ ";
+            color: var(--warm-red);
+            font-weight: bold;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 2px dashed rgba(255, 59, 92, 0.32);
+        }
+
+        .product-price {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.85rem;
+            color: var(--emerald);
+        }
+
+        .btn-soon {
+            background: #2b1822;
+            color: var(--gold);
+            border: 3px solid #000;
+            box-shadow: inset 2px 2px 0 rgba(255, 59, 92, 0.4), inset -2px -2px 0 #140b10;
+            padding: 10px 14px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.58rem;
+            cursor: not-allowed;
+            opacity: 0.92;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(180deg, #ff4766 0%, #c91838 100%);
+            color: #ffffff;
+            text-shadow: 1px 1px 0 #000;
+            border: 3px solid #000;
+            box-shadow: inset 2px 2px 0 #ff9fb0, inset -2px -2px 0 #7a0a1e;
+            padding: 13px 18px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.62rem;
+            cursor: pointer;
+            transition: transform 0.1s steps(2);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .gallery-warning {
+            background: rgba(255, 59, 92, 0.12);
+            border: 3px solid var(--warm-red);
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            font-size: 1.42rem;
+            color: #ffd6de;
+            line-height: 1.35;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background: var(--bg-card);
+            border: 4px solid #000;
+            box-shadow: inset 3px 3px 0 var(--border-light), inset -3px -3px 0 #070a0f;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .gallery-thumb {
+            width: 100%;
+            height: 200px;
+            border: 2px solid rgba(255, 59, 92, 0.45);
+            background: #0d121d;
+            overflow: hidden;
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .gallery-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.72rem;
+            color: var(--gold);
+        }
+
+        .custom-request-box {
+            background: var(--bg-card);
+            border: 4px solid #000;
+            box-shadow: inset 3px 3px 0 var(--border-light);
+            padding: 28px;
+        }
+
+        .req-star {
+            color: var(--warm-red);
+            font-weight: bold;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: #090d14;
+            border: 2px solid #384661;
+            color: var(--text-main);
+            padding: 10px 12px;
+            font-family: 'VT323', monospace;
+            font-size: 1.35rem;
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--warm-red);
+        }
+
+        .form-error {
+            color: #ff758f;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            min-height: 1.4em;
+        }
+
+        footer.site-footer {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            background: rgba(10, 12, 20, 0.94);
+            border-top: 2px solid rgba(255, 59, 92, 0.45);
+            padding: 12px 5% 22px;
+            text-align: center;
+        }
+
+        .footer-love {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(0.66rem, 1.45vw, 0.82rem);
+            color: var(--gold);
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 6px;
+            letter-spacing: 0.8px;
+        }
+
+        .footer-story {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(0.52rem, 1.2vw, 0.65rem);
+            color: #ff9eb0;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            font-family: 'VT323', monospace;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 34px;
+            right: 24px;
+            background: #111822;
+            border: 3px solid var(--warm-red);
+            color: var(--gold);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            padding: 14px 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            transform: translateY(150px);
+            transition: transform 0.2s steps(4);
+            z-index: 300;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid, .community-banner, .form-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-avatar-card {
+                order: -1;
+            }
+            .avatar-frame {
+                width: 165px;
+                height: 165px;
+            }
+            .stat-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="deco-block deco-1"></div>
+    <div class="deco-block deco-2"></div>
+    <div class="deco-block deco-3"></div>
+    <canvas id="snowCanvas"></canvas>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand" onclick="switchPage('home', document.getElementById('tab-home'))">
+                <img id="topbarAvatar" src="https://plus.unsplash.com/premium_vector-1753460590184-a48712209bb9?auto=format&fit=crop&w=400&q=80" alt="Ogec">
+                <div class="brand-name">OGEC</div>
+            </div>
+
+            <div class="nav-controls">
+                <nav class="nav-links">
+                    <button id="tab-home" class="nav-btn active" onclick="switchPage('home', this)">HOME</button>
+                    <button id="tab-dmc" class="nav-btn" onclick="switchPage('dmc', this)">DOMINATION MC</button>
+                    <button id="tab-duck" class="nav-btn" onclick="switchPage('duck', this)">DUCK COMMUNITY</button>
+                    <button id="tab-ducksmp" class="nav-btn" onclick="switchPage('ducksmp', this)">DUCK SMP</button>
+                    <button id="tab-shop" class="nav-btn" onclick="switchPage('shop', this)">ŠEMATIKE</button>
+                    <button id="tab-discord-srv" class="nav-btn" onclick="switchPage('discord-srv', this)">DISCORD</button>
+                    <button id="tab-gallery" class="nav-btn" onclick="switchPage('gallery', this)">GALERIJA</button>
+                    <button id="tab-wish" class="nav-btn" onclick="switchPage('wish', this)">TVOJA ŽELJA</button>
+                </nav>
+                <button id="lanternModeBtn" class="mode-btn" onclick="cycleLanternMode()">LAMPIONI: DISANJE</button>
+            </div>
+        </div>
+
+        <div id="lanternRow" class="lantern-row mode-breath" aria-hidden="true">
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+            <div class="lantern"><div class="lantern-string"></div><div class="lantern-cap"></div><div class="lantern-glass"></div></div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="page-section active">
+            <div class="hero-grid">
+                <div>
+                    <span class="mc-prefix">[ MINECRAFT PROFIL // OGEC ]</span>
+
+                    <div class="role-badges">
+                        <div class="badge dmc"><span class="dot"></span> MANAGER @ DOMINATION MC</div>
+                        <div class="badge duck"><span class="dot"></span> OWNER @ DUCK COMMUNITY</div>
+                        <div class="badge warm"><span class="dot"></span> PRAZNIČNI ATMOSFERA</div>
+                    </div>
+
+                    <h1 class="hero-title">Ogec</h1>
+
+                    <div class="hero-typing">
+                        <span id="typewriter"></span><span class="cursor">&nbsp;</span>
+                    </div>
+
+                    <p class="hero-desc">
+                        Vodim zajednicu, radim kao Manager na Domination MC serveru, pravim Minecraft šematike (server spawnove, PvP i AFK arene), kao i Discord servere i logoe za servere.
+                    </p>
+
+                    <div class="email-bar">
+                        <span>E-MAIL: <strong>ogec.official13@gmail.com</strong></span>
+                        <button class="btn-copy-small" onclick="copyText('ogec.official13@gmail.com', 'KOPIRAN E-MAIL: ogec.official13@gmail.com')">KOPIRAJ</button>
+                    </div>
+
+                    <div class="social-row">
+                        <button class="btn-discord" onclick="copyText('ogec_biski', 'KOPIRAN DISCORD: ogec_biski')">
+                            <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="#ffffff">
+                                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                            </svg>
+                            <span>DISCORD: ogec_biski</span>
+                        </button>
+
+                        <a href="https://www.tiktok.com/@minecraft.tricks968" target="_blank" rel="noopener noreferrer" class="btn-tiktok">
+                            <svg width="18" height="18" viewBox="0 0 448 512" fill="#ffffff">
+                                <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+                            </svg>
+                            <span>TIKTOK // @minecraft.tricks968</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-avatar-card pixel-corners" id="tiltCard">
+                    <div class="avatar-frame">
+                        <img id="mainAvatar" src="https://plus.unsplash.com/premium_vector-1753460590184-a48712209bb9?auto=format&fit=crop&w=600&q=80" alt="Ogec Avatar">
+                    </div>
+                    <div class="avatar-caption">OGEC</div>
+                    <div class="avatar-sub">Minecraft Šematike • Discord • Logo</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dmc" class="page-section">
+            <div class="community-banner pixel-corners">
+                <div>
+                    <div class="mc-header-line">[ MINECRAFT SERVER ]</div>
+                    <div class="section-tag" style="color: var(--sky); border-color: var(--sky);">ULOGA: MANAGER</div>
+                    <h2 class="section-title">DOMINATION MC</h2>
+                    <p class="section-text">
+                        Radim kao Manager na Domination MC serveru. Fokusiran sam na organizaciju tima, stabilnost servera, dešavanja i kvalitetno SMP iskustvo za igrače.
+                    </p>
+                    <a href="https://discord.gg/qu92AVTcSe" target="_blank" rel="noopener noreferrer" class="btn-discord">
+                        <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="#ffffff">
+                            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                        </svg>
+                        <span>PRIDRUŽI SE DOMINATION MC</span>
+                    </a>
+                </div>
+
+                <div class="stats-column">
+                    <div class="stat-box">
+                        <div class="stat-label">POZICIJA</div>
+                        <div class="stat-value" style="color: var(--sky);">MANAGER</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">MOD</div>
+                        <div class="stat-value">SMP</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">KONTAKT</div>
+                        <div class="stat-value" style="color: var(--emerald);">ogec.official13@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="duck" class="page-section">
+            <div class="community-banner pixel-corners">
+                <div>
+                    <div class="mc-header-line">[ ZAJEDNICA ]</div>
+                    <div class="section-tag" style="color: var(--gold); border-color: var(--gold);">ULOGA: OWNER</div>
+                    <h2 class="section-title">DUCK COMMUNITY</h2>
+                    <p class="section-text">
+                        Duck Community je moj Discord server za ekipu, druženje, Minecraft projekte i podršku. Svako ko želi da se poveže ili poruči šematiku može lako da svrati.
+                    </p>
+                    <a href="https://discord.gg/hd5bGApTQn" target="_blank" rel="noopener noreferrer" class="btn-discord">
+                        <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="#ffffff">
+                            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                        </svg>
+                        <span>PRIDRUŽI SE DUCK COMMUNITY</span>
+                    </a>
+                </div>
+
+                <div class="stats-column">
+                    <div class="stat-box">
+                        <div class="stat-label">POZICIJA</div>
+                        <div class="stat-value">OWNER</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">DISCORD</div>
+                        <div class="stat-value" style="color: var(--sky);">ogec_biski</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">KONTAKT</div>
+                        <div class="stat-value" style="color: var(--emerald);">ogec.official13@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ducksmp" class="page-section">
+            <div class="community-banner pixel-corners">
+                <div>
+                    <div class="mc-header-line">[ NOVI PROJEKAT ]</div>
+                    <div class="section-tag" style="color: #ff8ea1; border-color: var(--warm-red);">STATUS: USKORO OTVARANJE</div>
+                    <h2 class="section-title">DUCK SMP</h2>
+                    <p class="section-text">
+                        Uskoro otvaramo SMP koji će se razlikovati od drugih SMP i biće unikatan. Uskoro otvaranje!
+                    </p>
+                    <a href="https://discord.gg/hd5bGApTQn" target="_blank" rel="noopener noreferrer" class="btn-discord">
+                        <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="#ffffff">
+                            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                        </svg>
+                        <span>PRATI OBAVEŠTENJA NA DISCORDU</span>
+                    </a>
+                </div>
+
+                <div class="stats-column">
+                    <div class="stat-box">
+                        <div class="stat-label">SERVER</div>
+                        <div class="stat-value">DUCK SMP</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">KONCEPT</div>
+                        <div class="stat-value" style="color: var(--sky);">UNIKATAN SMP</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">KONTAKT</div>
+                        <div class="stat-value" style="color: var(--emerald);">ogec.official13@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop" class="page-section">
+            <div class="shop-header">
+                <div>
+                    <div class="mc-header-line">[ MINECRAFT ŠEMATIKE ]</div>
+                    <h2 class="section-title" style="margin-bottom: 0;">ŠEMATIKE</h2>
+                </div>
+
+                <div class="delivery-selector-box">
+                    <span>Način slanja šematike:</span>
+                    <select id="schematicDeliveryMethod">
+                        <option value="E-mail">Preko E-maila</option>
+                        <option value="Discord DM">Preko Discord DM-a</option>
+                        <option value="Link za preuzimanje (Drive/MediaFire)">Link za preuzimanje</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="shop-grid">
+                <div class="product-card pixel-corners">
+                    <div>
+                        <div class="product-category">[ SERVER SPAWN ]</div>
+                        <div class="product-title">Server Spawn Šematika</div>
+                        <p class="product-desc">Sređen spawn za server sa čistim prolazima i detaljima. Šalje se preko kanala koji izabereš gore.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">4.00 €</span>
+                        <button class="btn-soon" disabled>SOON</button>
+                    </div>
+                </div>
+
+                <div class="product-card pixel-corners">
+                    <div>
+                        <div class="product-category">[ PVP ARENA ]</div>
+                        <div class="product-title">PvP Arena Šematika</div>
+                        <p class="product-desc">Balansirana arena za borbe sa zaklonima i preglednim terenom, spremna za ubacivanje na server.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">2.00 €</span>
+                        <button class="btn-soon" disabled>SOON</button>
+                    </div>
+                </div>
+
+                <div class="product-card pixel-corners">
+                    <div>
+                        <div class="product-category">[ AFK ARENA ]</div>
+                        <div class="product-title">AFK Arena Šematika</div>
+                        <p class="product-desc">Praktična AFK zona za igrače, dostava šematike preko izabranog načina slanja.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">2.50 €</span>
+                        <button class="btn-soon" disabled>SOON</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="discord-srv" class="page-section">
+            <div class="shop-header">
+                <div>
+                    <div class="mc-header-line">[ DISCORD SETUP & LOGO ZA SERVER ]</div>
+                    <h2 class="section-title" style="margin-bottom: 8px;">PRAVLJENJE DISCORD SERVERA</h2>
+                    <p style="font-size: 1.38rem; color: var(--text-muted);">
+                        Pravim Discord servere direktno kod tebe na serveru (nije potrebna nikakva isporuka fajlova), a takođe pravim i <strong>logo za server</strong>. Vreme izrade je <strong>maksimalno 24h</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="shop-grid">
+                <div class="product-card featured pixel-corners">
+                    <div>
+                        <div class="product-category" style="color: var(--gold);">[ NAJJAČI PAKET // MAX 24H ]</div>
+                        <div class="product-title">Ultimate Discord Server</div>
+                        <p class="product-desc">Kompletan Discord server sa svime što pravim, sređen od nule direktno na tvom serveru.</p>
+                        <ul class="feature-list">
+                            <li>Sve kategorije, kanali i uloge</li>
+                            <li>Detaljne permisije i zaštita</li>
+                            <li>Svi botovi, dobrodošlica i verifikacija</li>
+                            <li>Ticket sistem i auto-moderacija</li>
+                            <li>Pravljenje logoa za server</li>
+                            <li>Vreme izrade: maksimalno 24h</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">3.00 €</span>
+                        <button class="btn-soon" disabled>SOON</button>
+                    </div>
+                </div>
+
+                <div class="product-card pixel-corners">
+                    <div>
+                        <div class="product-category">[ SREDNJI PAKET // MAX 24H ]</div>
+                        <div class="product-title">Pro Discord Server</div>
+                        <p class="product-desc">Odličan balans za gaming i community servere sa svim bitnim funkcijama.</p>
+                        <ul class="feature-list">
+                            <li>Kategorije, kanali i uloge</li>
+                            <li>Podešene permisije po ulogama</li>
+                            <li>Osnovni botovi i dobrodošlica</li>
+                            <li>Pravila i info kanali</li>
+                            <li>Vreme izrade: maksimalno 24h</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">2.00 €</span>
+                        <button class="btn-soon" disabled>SOON</button>
+                    </div>
+                </div>
+
+                <div class="product-card pixel-corners">
+                    <div>
+                        <div class="product-category">[ OSNOVNI PAKET // MAX 24H ]</div>
+                        <div class="product-title">Starter Discord Server</div>
+                        <p class="product-desc">Brza i uredna osnova za manji server ili ekipu.</p>
+                        <ul class="feature-list">
+                            <li>Osnovne kategorije i kanali</li>
+                            <li>Osnovne uloge i boje</li>
+                            <li>Osnovne permisije</li>
+                            <li>Vreme izrade: maksimalno 24h</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">1.00 €</span>
+                        <button class="btn-soon" disabled>SOON</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIJA — SAMO SLIKE I NAPOMENA BEZ LINKOVA -->
+        <section id="gallery" class="page-section">
+            <div class="mc-header-line">[ AUTORSKA DELA // OGEC ]</div>
+            <h2 class="section-title">GALERIJA</h2>
+
+            <div class="gallery-warning">
+                <strong>Ovo su moja dela na kojima sam radio — zabranjeno svako kopiranje!</strong>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <section id="wish" class="page-section">
+            <div class="custom-request-box pixel-corners">
+                <div class="mc-header-line">[ TVOJA ŽELJA // POŠALJI NA E-MAIL ]</div>
+                <h2 class="section-title" style="margin-bottom: 10px;">TVOJA ŽELJA</h2>
+                <p class="section-text" style="margin-bottom: 20px;">
+                    Popuni obavezna polja ispod da pošalješ poruku direktno na <strong>ogec.official13@gmail.com</strong>. Bez popunjenog e-maila i želje slanje nije omogućeno.
+                </p>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Tvoj E-mail <span class="req-star">*</span></label>
+                        <input type="email" id="wishSenderEmail" required placeholder="npr. tvoj.email@gmail.com">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Šta želiš da ti napravim <span class="req-star">*</span></label>
+                        <input type="text" id="wishWhatToMake" required placeholder="Napiši šta želiš da napravim...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tvoja želja / detaljan opis <span class="req-star">*</span></label>
+                    <textarea id="wishDescription" required placeholder="Opiši detaljno svoju želju..."></textarea>
+                </div>
+
+                <div id="wishErrorMsg" class="form-error"></div>
+
+                <button class="btn-submit" onclick="submitWishForm()">POŠALJI SVOJU ŽELJU</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-love">MADE BY OGEC WITH LOVE</div>
+        <div class="footer-story">BLOCK BY BLOCK • EVERY BLOCK HAVE A STORY</div>
+        <div class="footer-copyright">© 2026 Ogec. All rights reserved.</div>
+    </footer>
+
+    <div class="toast" id="toast">OBAVEŠTENJE</div>
+
+    <script>
+        const DUCK_AVATAR_URL = "https://plus.unsplash.com/premium_vector-1753460590184-a48712209bb9?auto=format&fit=crop&w=600&q=80";
+        const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+            '<rect width="200" height="200" fill="#1a90ff"/>' +
+            '<ellipse cx="100" cy="128" rx="46" ry="36" fill="#ffd43b"/>' +
+            '<circle cx="100" cy="78" r="32" fill="#ffd43b"/>' +
+            '<circle cx="88" cy="72" r="4.5" fill="#111"/>' +
+            '<circle cx="112" cy="72" r="4.5" fill="#111"/>' +
+            '<ellipse cx="100" cy="84" rx="14" ry="8" fill="#ff7b00"/>' +
+            '</svg>'
+        );
+
+        [document.getElementById('mainAvatar'), document.getElementById('topbarAvatar')].forEach(img => {
+            img.src = DUCK_AVATAR_URL;
+            img.onerror = () => { img.src = FALLBACK_SVG; };
+        });
+
+        const TARGET_EMAIL = "ogec.official13@gmail.com";
+
+        // Ubaci slike u repozitorijum pod ovim nazivima (ili promeni naziv ovde da odgovara tvom fajlu)
+        const GALLERY_ITEMS = [
+            { title: "DELO #1", src: "delo1.png" },
+            { title: "DELO #2", src: "delo2.png" },
+            { title: "DELO #3", src: "delo3.png" },
+            { title: "DELO #4", src: "delo4.png" },
+            { title: "DELO #5", src: "delo5.png" }
+        ];
+
+        const galleryGrid = document.getElementById("galleryGrid");
+        GALLERY_ITEMS.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "gallery-card pixel-corners";
+            card.innerHTML = `
+                <div class="gallery-thumb">
+                    <img src="${item.src}" alt="${item.title}" loading="lazy">
+                </div>
+                <div class="gallery-title">${item.title}</div>
+            `;
+            card.addEventListener("contextmenu", (e) => e.preventDefault());
+            galleryGrid.appendChild(card);
+        });
+
+        function switchPage(pageId, btn) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        const lanternModes = [
+            { cls: "mode-breath", label: "LAMPIONI: DISANJE" },
+            { cls: "mode-wave",   label: "LAMPIONI: TALAS" },
+            { cls: "mode-warm",   label: "LAMPIONI: TOPLI SJAJ" }
+        ];
+        let lanternIdx = 0;
+
+        function cycleLanternMode() {
+            lanternIdx = (lanternIdx + 1) % lanternModes.length;
+            const row = document.getElementById('lanternRow');
+            const btn = document.getElementById('lanternModeBtn');
+            row.classList.remove("mode-breath", "mode-wave", "mode-warm");
+            row.classList.add(lanternModes[lanternIdx].cls);
+            btn.textContent = lanternModes[lanternIdx].label;
+        }
+
+        function copyText(val, msg) {
+            navigator.clipboard.writeText(val);
+            showToast(msg);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function isValidEmail(val) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        }
+
+        function submitWishForm() {
+            const senderEmail = document.getElementById('wishSenderEmail').value.trim();
+            const whatToMake = document.getElementById('wishWhatToMake').value.trim();
+            const description = document.getElementById('wishDescription').value.trim();
+            const errBox = document.getElementById('wishErrorMsg');
+
+            if (!senderEmail || !isValidEmail(senderEmail)) {
+                errBox.textContent = "Obavezno unesi svoj ispravan E-mail (*) da bi poruka mogla da se pošalje.";
+                showToast("UNESI ISPRAVAN E-MAIL!");
+                return;
+            }
+            if (!whatToMake) {
+                errBox.textContent = "Obavezno popuni polje 'Šta želiš da ti napravim' (*).";
+                showToast("POPUNI ŠTA ŽELIŠ DA NAPRAVIM!");
+                return;
+            }
+            if (!description) {
+                errBox.textContent = "Obavezno opiši svoju želju (*) pre slanja.";
+                showToast("OPIŠI SVOJU ŽELJU!");
+                return;
+            }
+
+            errBox.textContent = "";
+            const subject = encodeURIComponent(`Tvoja Želja: ${whatToMake}`);
+            const body = encodeURIComponent(
+                `E-mail pošiljaoca: ${senderEmail}\n` +
+                `Šta želi da se napravi: ${whatToMake}\n\n` +
+                `Opis želje:\n${description}`
+            );
+
+            window.open(`mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+            showToast("OTVOREN E-MAIL ZA SLANJE!");
+        }
+
+        const phrases = [
+            "Manager @ Domination MC",
+            "Owner @ Duck Community",
+            "Duck SMP — Uskoro otvaranje",
+            "Šematike • Discord Serveri • Logo"
+        ];
+        let pIdx = 0, cIdx = 0, del = false;
+        const tw = document.getElementById('typewriter');
+
+        function typeLoop() {
+            const cur = phrases[pIdx];
+            tw.textContent = del ? cur.substring(0, --cIdx) : cur.substring(0, ++cIdx);
+            let t = del ? 38 : 75;
+            if (!del && cIdx === cur.length) {
+                t = 1650;
+                del = true;
+            } else if (del && cIdx === 0) {
+                del = false;
+                pIdx = (pIdx + 1) % phrases.length;
+                t = 320;
+            }
+            setTimeout(typeLoop, t);
+        }
+        typeLoop();
+
+        const tiltCard = document.getElementById('tiltCard');
+        if (tiltCard) {
+            tiltCard.addEventListener('mousemove', (e) => {
+                const r = tiltCard.getBoundingClientRect();
+                const rx = (((e.clientY - r.top) - r.height / 2) / (r.height / 2)) * -6;
+                const ry = (((e.clientX - r.left) - r.width / 2) / (r.width / 2)) * 6;
+                tiltCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+            });
+            tiltCard.addEventListener('mouseleave', () => {
+                tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        }
+
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        const STEP = 12;
+        let peaks = [];
+        let flakes = [];
+        let blownFlakes = [];
+        let mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
+
+        function makeMountainProfile(cols) {
+            const arr = new Array(cols);
+            for (let i = 0; i < cols; i++) {
+                const h1 = Math.sin(i * 0.11) * 11;
+                const h2 = Math.cos(i * 0.27) * 6;
+                const h3 = Math.sin(i * 0.04) * 5;
+                arr[i] = Math.max(4, 16 + h1 + h2 + h3);
+            }
+            return arr;
+        }
+
+        function resizeCanvas() {
+            const prev = peaks;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const cols = Math.max(60, Math.ceil(canvas.width / STEP) + 1);
+            peaks = makeMountainProfile(cols);
+            for (let i = 0; i < Math.min(prev.length, cols); i++) {
+                peaks[i] = prev[i];
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 75; i++) {
+            flakes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.floor(Math.random() * 3) + 3,
+                vy: (Math.random() * 1.05) + 0.5,
+                vx: (Math.random() - 0.5) * 0.55,
+                alpha: Math.random() * 0.55 + 0.3
+            });
+        }
+
+        function spawnBlownSnow(x, y, count, pushVx, pushVy) {
+            for (let i = 0; i < count; i++) {
+                const spread = (Math.random() - 0.5) * Math.PI;
+                const spd = Math.random() * 3.8 + 1.5;
+                blownFlakes.push({
+                    x,
+                    y,
+                    vx: (pushVx * 0.22) + Math.cos(spread) * spd * (Math.random() > 0.5 ? 1 : -1),
+                    vy: (pushVy * 0.14) - Math.abs(Math.sin(spread) * spd) - 1.2,
+                    size: Math.floor(Math.random() * 3) + 3,
+                    life: 36 + Math.floor(Math.random() * 18)
+                });
+            }
+        }
+
+        function sweepBottomHills(x, y, vx, vy) {
+            const center = Math.floor(x / STEP);
+            const radius = 8;
+            let hit = false;
+
+            for (let c = center - radius; c <= center + radius; c++) {
+                if (c >= 0 && c < peaks.length) {
+                    const topY = canvas.height - peaks[c];
+                    if (y >= topY - 38 && peaks[c] > 3) {
+                        const factor = 1 - Math.abs(c - center) / (radius + 1);
+                        peaks[c] = Math.max(3, peaks[c] - peaks[c] * (0.72 * factor));
+                        hit = true;
+                    }
+                }
+            }
+
+            if (hit && blownFlakes.length < 140) {
+                spawnBlownSnow(x, Math.min(y, canvas.height - 6), 8, vx, vy);
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            const vx = e.clientX - mouse.x;
+            const vy = e.clientY - mouse.y;
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            mouse.vx = vx;
+            mouse.vy = vy;
+            sweepBottomHills(e.clientX, e.clientY, vx, vy);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                const t = e.touches[0];
+                sweepBottomHills(t.clientX, t.clientY, 4, -2);
+            }
+        }, { passive: true });
+
+        function loopSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                f.y += f.vy;
+                f.x += f.vx + Math.sin(f.y * 0.014) * 0.28;
+
+                const dx = f.x - mouse.x;
+                const dy = f.y - mouse.y;
+                const distSq = dx * dx + dy * dy;
+                if (distSq < 4200 && distSq > 1) {
+                    const dist = Math.sqrt(distSq);
+                    const push = (65 - dist) / 65;
+                    f.x += (dx / dist) * push * 6 + mouse.vx * 0.07;
+                    f.y += (dy / dist) * push * 3.5 - push * 2;
+                }
+
+                if (f.x < 0) f.x = canvas.width;
+                if (f.x > canvas.width) f.x = 0;
+
+                const col = Math.min(peaks.length - 1, Math.max(0, Math.floor(f.x / STEP)));
+                const pileH = peaks[col];
+
+                if (f.y >= canvas.height - pileH) {
+                    const hillCap = 46 + Math.sin(col * 0.14) * 12 + Math.cos(col * 0.27) * 6;
+                    if (peaks[col] < hillCap) {
+                        peaks[col] = Math.min(hillCap, peaks[col] + 0.65);
+                        if (col > 0) peaks[col - 1] = Math.min(hillCap, peaks[col - 1] + 0.2);
+                        if (col < peaks.length - 1) peaks[col + 1] = Math.min(hillCap, peaks[col + 1] + 0.2);
+                    }
+                    f.y = -8;
+                    f.x = Math.random() * canvas.width;
+                }
+
+                ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+                ctx.fillRect(f.x | 0, f.y | 0, f.size, f.size);
+            }
+
+            for (let i = blownFlakes.length - 1; i >= 0; i--) {
+                const b = blownFlakes[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.14;
+                b.vx *= 0.96;
+                b.life--;
+
+                const alpha = Math.max(0, b.life / 50);
+                ctx.fillStyle = `rgba(240, 249, 255, ${alpha})`;
+                ctx.fillRect(b.x | 0, b.y | 0, b.size, b.size);
+
+                if (b.life <= 0) blownFlakes.splice(i, 1);
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height);
+            for (let c = 0; c < peaks.length; c++) {
+                const px = c * STEP;
+                const py = canvas.height - peaks[c];
+                if (c === 0) {
+                    ctx.lineTo(px, py);
+                } else {
+                    const prevX = (c - 1) * STEP;
+                    const prevY = canvas.height - peaks[c - 1];
+                    ctx.quadraticCurveTo(prevX, prevY, (prevX + px) * 0.5, (prevY + py) * 0.5);
+                }
+            }
+            ctx.lineTo(canvas.width, canvas.height - peaks[peaks.length - 1]);
+            ctx.lineTo(canvas.width, canvas.height);
+            ctx.closePath();
+
+            ctx.fillStyle = "rgba(219, 238, 255, 0.96)";
+            ctx.fill();
+
+            requestAnimationFrame(loopSnow);
+        }
+        loopSnow();
+    </script>
+</body>
+</html>
